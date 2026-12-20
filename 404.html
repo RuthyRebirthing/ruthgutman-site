@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>העמוד לא נמצא · רותי גוטמן</title>
+<link rel="icon" type="image/png" href="/assets/logo_mark.png">
+<!-- GitHub Pages אינו תומך בהפניות שרת, ולכן כתובות צפויות מופנות כאן.
+     כל הנתיבים מוחלטים: הדף מוגש מכל עומק של כתובת. -->
+<script>
+(function () {
+  var MAP = {
+    home: '', index: '',
+    rebirthing: 'whatis.html', whatis: 'whatis.html', 'what-is': 'whatis.html', 'ריברסינג': 'whatis.html',
+    benefits: 'poster.html', poster: 'poster.html',
+    articles: 'articles.html', blog: 'articles.html', 'מאמרים': 'articles.html',
+    postpartum: 'postpartum.html', teens: 'teens.html',
+    about: 'about.html', 'אודות': 'about.html', 'אודותי': 'about.html',
+    faq: 'faq.html', questions: 'faq.html',
+    gift: 'gift.html', voucher: 'gift.html', 'מתנה': 'gift.html',
+    contact: 'contact.html', 'צור-קשר': 'contact.html', 'יצירת-קשר': 'contact.html',
+    privacy: 'privacy.html', accessibility: 'accessibility.html'
+  };
+  var key = location.pathname;
+  try { key = decodeURIComponent(key); } catch (e) {}
+  key = key.toLowerCase().replace(/^\/+|\/+$/g, '').replace(/(\/index)?\.html?$/, '');
+  if (Object.prototype.hasOwnProperty.call(MAP, key)) {
+    location.replace('/' + MAP[key] + location.search + location.hash);
+  }
+}());
+</script>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="sec text-center">
+  <div class="container">
+    <img src="/assets/logo_mark.png" alt="רותי גוטמן - ריברסינג" width="120" height="120" style="margin:0 auto 24px">
+    <h1 class="section-title">העמוד לא נמצא</h1>
+    <p class="section-lead">ייתכן שהקישור השתנה. אפשר להמשיך מכאן:</p>
+    <p class="hero-video__cta">
+      <a class="btn btn-primary" href="/">לדף הבית</a>
+      <a class="btn btn-ghost" href="/whatis.html">מהו ריברסינג</a>
+      <a class="btn btn-ghost" href="/contact.html">יצירת קשר</a>
+    </p>
+  </div>
+</main>
+</body>
+</html>

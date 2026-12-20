@@ -76,6 +76,8 @@
 .delivery-opt:has(input:checked){border-color:var(--teal-500);background:#fff;
   box-shadow:0 6px 18px rgba(14,106,112,.14)}
 .delivery-opt:has(input:checked) svg{color:var(--teal-700)}
+.gift-terms{font-size:.95rem;line-height:1.7;color:var(--muted);margin:0 0 22px}
+.gift-terms a{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -129,6 +131,8 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>שובר מתנה - מוכן להענקה</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>בתוקף לחצי שנה מיום הרכישה</li>
           </ul>
+
+          <p class="gift-terms"><b>תנאי השובר:</b> מפגש אישי אחד, בתיאום מראש. התשלום בביט. ביטול עסקה והחזר כספי - לפי חוק הגנת הצרכן, בפנייה לטלפון או לוואטסאפ 053-2771754. ריברסינג אינו תחליף לטיפול רפואי או נפשי, ו<a href="whatis.html">יש מצבים שמחייבים התייעצות עם רופא</a>.</p>
 
           <div class="step-badge"><i>1</i> פרטי המתנה</div>
           <form id="gift-form" novalidate>
@@ -225,15 +229,17 @@
 <footer class="footer footer--center">
   <div class="container">
     <div class="logo-lockup">
-      <img src="assets/logo_mark.png" alt="רותי גוטמן - ריברסינג" width="504" height="504" decoding="async">
+      <img src="assets/logo_mark.png" alt="רותי גוטמן - ריברסינג" width="504" height="504" loading="lazy" decoding="async">
       <div>
         <div class="ll-name">רותי גוטמן</div>
         <div class="ll-sub">מטפלת רגשית בריברסינג</div>
       </div>
     </div>
     <div class="footer-bottom">© <span id="yr"></span> רותי גוטמן · מטפלת רגשית בריברסינג באשדוד · כל הזכויות שמורות
+      <div class="footer-phone">טלפון ווואטסאפ: <a href="tel:+972532771754" dir="ltr">053-2771754</a></div>
+      <p class="footer-note">ריברסינג הוא תהליך תומך ומלווה, ואינו תחליף לייעוץ, אבחון או טיפול רפואי או נפשי. במקרה של מצב רפואי יש להיוועץ ברופא לפני תחילת התהליך.</p>
       <div class="legal-links"><a href="accessibility.html">הצהרת נגישות</a><span>·</span><a href="privacy.html">מדיניות פרטיות</a></div>
-      <div class="footer-credit">נבנה באהבה ע"י <b dir="ltr">N<span class="credit-heart" aria-hidden="true">&#10084;&#65038;</span>A</b> · <a href="tel:0527623985">052-7623985</a></div></div>
+      <div class="footer-credit">נבנה באהבה ע"י <b dir="ltr">N<span class="credit-heart" aria-hidden="true">&#10084;&#65038;</span>A</b></div></div>
   </div>
 </footer>
 
@@ -265,7 +271,21 @@
   var bitWin   = null;
   var pending  = false;
 
-  confirm.action = SCRIPT_URL;
+  // כל עוד כתובת ה-Apps Script לא מולאה, ההזמנה נשלחת למייל של רותי דרך
+  // Web3Forms (אותו מפתח של טופס יצירת הקשר). בלי זה הרוכש היה רואה
+  // "קיבלנו את ההזמנה" בזמן שההזמנה לא הגיעה לאף אחד.
+  if (SCRIPT_URL.indexOf('REPLACE') === -1) {
+    confirm.action = SCRIPT_URL;
+  } else {
+    confirm.action = 'https://api.web3forms.com/submit';
+    [['access_key', 'dcf24acf-2bed-4401-b0d6-9c0027652cd5'],
+     ['subject', 'הזמנת שובר מתנה מהאתר - לבדוק שהתשלום התקבל בביט ולשלוח שובר'],
+     ['from_name', 'אתר רותי גוטמן']].forEach(function (p) {
+      var i = document.createElement('input');
+      i.type = 'hidden'; i.name = p[0]; i.value = p[1];
+      confirm.appendChild(i);
+    });
+  }
 
   function val(id){ return document.getElementById(id).value.trim(); }
   function setErr(fieldEl, on){ fieldEl.classList.toggle('is-err', on); }
